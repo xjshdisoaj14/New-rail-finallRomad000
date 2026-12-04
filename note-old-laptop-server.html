@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把旧笔记本改成一台家用服务器 · 拾光笔记</title>
+<meta name="description" content="拆掉屏幕、换掉风扇、装上 Debian，整机功耗从 15W 降到 9W。">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="拾光笔记" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">拾光笔记<span>notes &amp; logs</span></a>
+<nav><a href="/">首页</a><a href="/archive">归档</a><a href="/about">关于</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<header>
+<h1>把旧笔记本改成一台家用服务器</h1>
+<p class="meta"><time datetime="2026-11-28">2026-11-28</time><span class="dot">·</span>硬件</p>
+</header>
+<p>那台 2017 年的笔记本屏幕排线早就不行了，合上盖子会闪，换了排线撑了半年又开始。索性把上半部分整个拆掉，剩下的底座接个显示器当应急用，平时就扔在书架最下层当服务器。</p>
+<p>拆掉屏幕之后整机功耗从 15W 掉到 9W 左右，风扇也换成了低转速的型号，夜里几乎听不见声音。系统只装了 Debian 最小镜像，留了 sshd 和 docker，其余一概不装，连桌面环境都没要。</p>
+<p>现在跑着四个容器：一个放笔记，一个做下载，一个定时备份，还有一个偶尔跑跑临时任务。散热口对着墙，夏天摸上去也就是温的，比想象中省心。</p>
+<p>唯一的麻烦是没了屏幕，出问题只能靠串口或者把硬盘拆下来挂到别的机器上。后来在容器里加了一个开机就把日志推到另一台机器的服务，才算解决——反正它也不干什么正事，挂了第二天才发现也无所谓。</p>
+</article>
+<div class="pager">
+<span></span>
+<a href="/notes/dns-slow-debug">一次域名解析变慢的排查记录 →</a>
+</div>
+
+</div></main>
+<footer><div class="wrap">
+<span>© 2026 拾光笔记</span>
+<span><a href="/feed.xml">RSS</a> · <a href="/archive">归档</a></span>
+</div></footer>
+</body>
+</html>
