@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>证书自动续期失败了一次 · 拾光笔记</title>
+<meta name="description" content="timer 明明在跑，却卡在验证环节，直到浏览器弹警告才发现。">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="拾光笔记" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">拾光笔记<span>notes &amp; logs</span></a>
+<nav><a href="/">首页</a><a href="/archive">归档</a><a href="/about">关于</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<header>
+<h1>证书自动续期失败了一次</h1>
+<p class="meta"><time datetime="2026-12-16">2026-12-16</time><span class="dot">·</span>网络</p>
+</header>
+<p>接到浏览器「证书已过期」的提示时，我第一反应是自动续期挂了。查 <code>systemctl list-timers</code>，timer 每天准时触发，日志里也确实执行了续期命令，但每次都在域名验证那一步超时退出，而失败通知又没有配，于是安静地错了两个周期。</p>
+<p>复现之后发现原因很朴素：机器上换了本地 DNS 缓存配置，验证用的临时解析记录没能及时生效，HTTP-01 的探测请求打到了旧地址上。把验证方式改成 DNS-01，并给脚本加了超时与失败告警，续期才算真正闭环。</p>
+<p>事后补了两件事：一是定期检查证书剩余天数，低于三十天就发消息，不把「应该会自动续」当作保障；二是任何自动化任务都要有失败出口，静默失败比不自动化更危险。</p>
+<p>顺带记一句，日志里那几行 warning 其实早就写明了验证超时，只是同一份日志里每天有几十条无关输出，把它淹掉了。</p>
+</article>
+<div class="pager">
+<a href="/notes/cable-management-desk">← 把桌底那团线重新理了一遍</a>
+<a href="/notes/read-design-of-everyday-things">重读《设计心理学》的几页 →</a>
+</div>
+
+</div></main>
+<footer><div class="wrap">
+<span>© 2026 拾光笔记</span>
+<span><a href="/feed.xml">RSS</a> · <a href="/archive">归档</a></span>
+</div></footer>
+</body>
+</html>

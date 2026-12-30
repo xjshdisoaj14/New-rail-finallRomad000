@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年底给家里这台小服务器做了次体检 · 拾光笔记</title>
+<meta name="description" content="清灰、换硅脂、核对备份与证书到期日，顺手把冗余的容器停掉。">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="拾光笔记" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/">拾光笔记<span>notes &amp; logs</span></a>
+<nav><a href="/">首页</a><a href="/archive">归档</a><a href="/about">关于</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<header>
+<h1>年底给家里这台小服务器做了次体检</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time><span class="dot">·</span>运维</p>
+</header>
+<p>旧笔记本改的家用服务器跑了快一年，趁着年底有半天闲，把它从机架上抽出来做了一次完整体检。拆开底盖，风扇叶片和散热鳍片上积了一层灰，用软毛刷清干净，顺手把已经发干的硅脂换掉，装回去时空载温度降了七八度。</p>
+<p>硬件看完看软件。先跑了 <code>smartctl</code> 确认硬盘没有新增坏块，再翻了一遍 <code>systemctl --failed</code> 和 journal 里的报错，把两个早就弃用却还设了开机自启的容器停掉，内存占用立刻少了一百多兆。定时备份也手动恢复了一次到临时目录，确认压缩包不是「每天都在生成、从来没验证过」的状态。</p>
+<p>最后核对了证书和域名的到期日，把提醒日期提前到到期前三十天。去年就是因为忘了这件事，某天早上浏览器忽然弹警告，翻日志才发现自动续期早失败了。查了一遍 crontab 和 systemd timer，确认这次是真的在跑，不只是配置写在文件里。</p>
+<p>这种体检没什么技术含量，但一年一次很值：多数小故障在变成事故之前，其实都留过很明显的痕迹，只是平时没人去看。</p>
+</article>
+<div class="pager">
+<span></span>
+<a href="/notes/cable-management-desk">把桌底那团线重新理了一遍 →</a>
+</div>
+
+</div></main>
+<footer><div class="wrap">
+<span>© 2026 拾光笔记</span>
+<span><a href="/feed.xml">RSS</a> · <a href="/archive">归档</a></span>
+</div></footer>
+</body>
+</html>
